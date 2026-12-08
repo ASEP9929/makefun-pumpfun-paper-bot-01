@@ -65,6 +65,12 @@ Two-tier replay: net +0.34 SOL over 24h, 107 round trips (21 tier A +
   this is a ~25% shot at a positive score, not a reliable edge — the
   whole field is in the same boat (best dev entry on the live board is
   +0.03 SOL).
+- v2 stress re-check (10 copies, for the record): median −0.90 SOL,
+  8 of 10 lost money — clearly worse than v4. The duplicate buys in v2
+  could fill twice on tier A (shared 1% cap allows 0.4 SOL into one
+  coin), doubling exposure to the same few coins: higher dev score,
+  worse resample distribution. v4 (one buy per mint per reply) is the
+  version submitted.
 
 ## Determinism
 All state is derived from harness events only. Price comparisons use
