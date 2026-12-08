@@ -49,6 +49,22 @@ Two-tier replay: net +0.34 SOL over 24h, 107 round trips (21 tier A +
   the bot re-attempted a rejected buy on the very next batch.
 - v3 (v2 + 180-slot cooldown after a rejected/failed buy): re-graded
   below; rejects should collapse with PnL intact.
+  Result: net **+0.09 SOL**, 101 round trips, win rate 38%, max drawdown
+  3.6% — but rejects barely moved (27,105). The cooldown was wrong: the
+  rejects are mostly max_slippage rejections spread across hundreds of
+  eligible mints, and the cooldown only delayed tier A entries past their
+  surge window.
+- v4 (v2 + at most one buy per mint per reply): net **+0.25 SOL**, 103
+  round trips, win rate 41%, max drawdown 2.9%, still +0.05 SOL at 2x
+  fees. Rejects still 27,081 — the dedup was not the cause either (see
+  v3 note), but it removes pointless duplicate orders.
+- v4 stress test (20 block resamples of the dev window): median −0.17
+  SOL, p10 −0.65, p90 +0.14; 15 of 20 copies lost money; dev score above
+  20 of 20. The dev +0.25 leans on this window's own coins (top 3 coins
+  = 37% of gains; without them −0.12). Honest read: on fresh 6h data
+  this is a ~25% shot at a positive score, not a reliable edge — the
+  whole field is in the same boat (best dev entry on the live board is
+  +0.03 SOL).
 
 ## Determinism
 All state is derived from harness events only. Price comparisons use

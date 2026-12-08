@@ -39,7 +39,10 @@ reach 50+ SOL of real reserve are proven survivors.
 
 v4 still passes the guardrails (85 coins with a ≥0.01 SOL round trip,
 drawdown 2.9% ≤ 50%) and reproduces byte-for-byte across the two
-executions; it stays positive (+0.05 SOL) at 2x fees.
+executions; it stays positive (+0.05 SOL) at 2x fees. Stress test (20
+block resamples): median −0.17 SOL, 15/20 copies lost money — the dev
+score leans on this window's own coins, so treat the final 6h window as
+a ~25% shot at a positive score, not a reliable edge.
 
 ## Determinism
 
